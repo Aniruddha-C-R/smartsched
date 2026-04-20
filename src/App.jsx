@@ -105,7 +105,7 @@ Create a realistic optimized schedule. Prioritize High priority tasks. Include 1
 Respond ONLY in this JSON format (no markdown):
 {"scheduled":[{"time":"HH:MM–HH:MM","task":"Task name","category":"category","note":"optional tip"}],"deferred":["task name"],"summary":"one sentence summary","motivation":"short motivational message"}`;
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaSyBZkpCEMz7bxH56F8nEA6WaUOlwxgHMo-k`, {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${import.meta.env.VITE_GEMINI_KEY}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
